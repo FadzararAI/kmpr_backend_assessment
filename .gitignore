@@ -1,0 +1,15 @@
+.bin/
+dist/
+*.exe
+*.test
+.env
+.idea/
+.vscode/
+*.out
+coverage.out
+docs/query-plans/*.raw.txt
+!docs/query-plans/.gitkeep
+
+Backend_Assessment_2026.pdf
+
+scripts/
