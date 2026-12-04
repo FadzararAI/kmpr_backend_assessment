@@ -91,7 +91,7 @@ Because this assessment is backend-only (API + DB), I did not hit many runtime f
 
 **What the AI did first:** it generated a “clean architecture” style layout with several packages (`article` service + interfaces, `postgres` store, `httpapi` handlers, `cache`, `config`) and an extra service layer between HTTP and SQL.
 
-**Why that was a poor fit:** for this size of service it was harder to read and defend in an interview. Too many files for two endpoints. I would have spent more time explaining package boundaries than the actual query/cache design.
+**Why that was a poor fit:** it was overengineered for two endpoints. The extra service/interface packages added indirection without a second implementation to justify them, so a request jumped across more files than needed. Package boundaries and boilerplate interfaces became the noise; the important parts (SQL, indexes, keyset cursor, Redis) were harder to follow end-to-end.
 
 **Evidence:** the first implementation lived across those packages; the simplified version is the current `internal/app/` layout (handlers talk to store + cache directly). Git history includes the later “simplify into one flat package” change.
 
