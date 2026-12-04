@@ -73,8 +73,26 @@ migrations   # SQL schema
 
 ## AI usage
 
-I used AI (Cursor) to help plan and write the first version, then simplified the code so it is easier to read and explain. I still own the design choices and checked the API, tests, and query plans myself.
+I use AI as a helper, not as the decision-maker. AIs tend to hallucinate, so I usually exchange knowledge and understanding with the agent first and write planning docs so we share the same context before changing code. That habit helps keep the work accurate.
+
+For this assessment I worked in Cursor and kept the design choices mine: REST + PostgreSQL (`simple` FTS) + Redis cache + keyset pagination, author name resolving to all matching ids, and a simple folder layout.
+
+Before coding, I had the agent prepare planning docs (`docs/`) so I could read the approach first: overview, architecture/UML, implementation steps, and a checklist. While working I also used cleanup-oriented skills from Lauren Tan’s pstack set, mainly:
+
+- `unslop` / `technical-writing` for clearer docs and README wording
+- `deslop` to cut noisy AI-style code
+- `no-comments` as a reminder not to leave explanatory comment clutter when the code should just be simpler
+
+Because this assessment is backend-only (API + DB), I did not hit many runtime failures. The main AI miss was about structure, not broken SQL.
 
 ### AI failure
 
-(Fill in one real mistake from AI here: what it suggested, why it was wrong, and what you changed.)
+**Prompt (excerpt):** after the first scaffold, I asked to keep the project simple — fewer layers, easier to explain.
+
+**What the AI did first:** it generated a “clean architecture” style layout with several packages (`article` service + interfaces, `postgres` store, `httpapi` handlers, `cache`, `config`) and an extra service layer between HTTP and SQL.
+
+**Why that was a poor fit:** for this size of service it was harder to read and defend in an interview. Too many files for two endpoints. I would have spent more time explaining package boundaries than the actual query/cache design.
+
+**Evidence:** the first implementation lived across those packages; the simplified version is the current `internal/app/` layout (handlers talk to store + cache directly). Git history includes the later “simplify into one flat package” change.
+
+**What I did instead:** I told the agent to flatten it — one `internal/app` package, no service/interface layer, straightforward handlers and SQL — then re-checked tests and the API smoke flow myself.
