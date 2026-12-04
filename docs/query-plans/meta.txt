@@ -1,0 +1,1 @@
+machine=windows/amd64 go=go1.27.4 time=2026-12-04T02:46:09Z articles=1000003 authors=213 skew_author_id=1 skew_articles=300382 tail_author_id=211 tail_articles=1
